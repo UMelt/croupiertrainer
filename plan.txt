@@ -61,3 +61,9 @@
 - Training session ends
     - POST /user/progress with JWT -> express apends to DB entry
     - Shown next time home.html is loaded.
+
+
+----- NOTES -----
+
+The current picture bets trainer works but the code functions like shit, rewrite it completely. Use it as a base but rewrite the code to be much nicer looking.
+    I also need to work on separating the functions, the £1 more should be used for the picture bets trainer and the rest for the general bet trainer, this is where the difficulties will come in.
