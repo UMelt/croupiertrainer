@@ -1,0 +1,63 @@
+----- FRONTEND -----
+
+├──login.css
+├──login.js
+├──login.html
+|
+├── home.html
+|   ├── home.js
+|   ├── home.css
+|
+├── blackjack.html
+|   ├── blackjack.js
+|   ├── blackjack.css
+|
+├── picturebets.html
+|   ├── picturebets.js
+|   ├── picturebets.css
+|
+├── generalbets.html
+|   ├── generalbets.js
+|   ├── generalbets.css
+|
+├── admin.html
+    ├── admin.js
+    ├── admin.css
+
+
+
+
+----- BACKEND -----
+
+├── frontend/               
+│   ├── ...
+│   ├── css/
+│   └── js/
+│
+├── backend/
+│   ├── server.js        
+│   ├── routes/
+│   │   ├── auth.js         (POST /login, POST /logout)
+│   │   ├── user.js         (GET /user/stats)
+│   │   └── progress.js     (POST /user/progress)
+│   ├── middleware/
+│   │   └── verifyToken.js
+│   └── db/
+│       └── localdb.sql
+
+
+
+----- FLOW -----
+
+- User submits login form
+    - POST /login -> express checks the local DB for details
+    - Match found -> generates JSON Token, sends back to browser
+    - Token stored in localStorage
+- Redirect user to home.html
+    - GET /user/stats by sending JWT -> verify Token
+    - Returns data for home.js to render
+- User navigates training pages with header bar
+    - JWT travels with every request, uses it to read and write to DB
+- Training session ends
+    - POST /user/progress with JWT -> express apends to DB entry
+    - Shown next time home.html is loaded.

@@ -1,0 +1,9 @@
+mycontainer {
+    width:100%;
+    float:left;
+}
+
+mycontainer div {
+    width:30%;
+    display: inline-block;
+}
