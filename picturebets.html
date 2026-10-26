@@ -1,39 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-<style>
-body {
-  margin: 0;
-  padding: 0;
-}
 
-h2, p {
-  margin: 10px;
-}
+<link rel="stylesheet" href="./css/pictureBets.css" />
 
-ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  background-color: #333333;
-  display: flex;
-}
-
-ul li a {
-  display: block;
-  color: white;
-  padding: 14px 16px;
-  text-decoration: none;
-}
-
-ul li a:hover:not(.active) {
-  background-color: #111111;
-}
-
-ul li a.active {
-  background-color: #04AA6D;
-}
-</style>
 </head>
 <body>
 
@@ -48,5 +18,11 @@ ul li a.active {
 
 <p>Some text on the website.</p>
 
+<div id="canvas-container">
+    <canvas id="betsCanvas"></canvas>
+</div>
+
+
 </body>
+
 </html>
