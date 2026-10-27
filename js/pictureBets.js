@@ -61,29 +61,101 @@ class Chip {
 
 const odds = [5, 11, 5, 8, 17, 8, 17, 35, 17, 8, 17, 8]
 
-let pattern1 = [0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0]
-let pattern2 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+const patterns = [
+  [0,0,0,0,1,0,0,1,0,0,0,0],
+  [0,0,0,0,0,0,1,1,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,0,0,0],
+  [0,0,0,0,0,0,0,1,0,0,1,0],
+
+  [0,0,0,0,1,0,1,1,0,0,0,0],
+  [0,0,0,0,1,0,0,1,1,0,0,0],
+  [0,0,0,0,1,0,0,1,0,0,1,0],
+  [0,0,0,0,0,0,1,1,1,0,0,0],
+
+  [0,0,0,0,1,0,1,1,1,0,0,0],
+  [0,0,0,0,1,0,0,1,1,0,1,0],
+  [0,0,0,0,0,0,1,1,1,0,1,0],
+  [0,0,0,0,1,0,1,1,0,0,1,0],
+
+  [0,0,0,0,1,0,1,1,1,0,1,0],
+
+  [0,0,0,1,0,0,0,1,0,0,0,0],
+  [0,0,0,0,0,1,0,1,0,0,0,0],
+  [0,0,0,0,0,0,0,1,0,1,0,0],
+  [0,0,0,0,0,0,0,1,0,0,0,1],
+
+  [0,0,0,1,0,1,0,1,0,0,0,0],
+
+  [0,0,0,1,0,1,0,1,0,0,0,1],
+
+  [0,0,0,1,0,1,0,1,0,1,0,1],
+
+  [0,0,0,1,0,1,0,0,0,1,0,1],
+
+  [0,0,0,1,1,0,0,0,0,0,0,0],
+  [0,0,0,1,0,0,1,0,0,0,0,0],
+  [0,0,0,0,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,0,0,1,0,0,0],
+  [0,0,0,0,0,0,0,0,1,0,0,1],
+  [0,0,0,0,0,0,0,0,0,0,1,1],
+  [0,0,0,0,0,0,0,0,0,1,1,0],
+  [0,0,0,0,0,0,1,0,0,1,0,0],
+
+  [0,0,0,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,1,1,1],
+  [0,0,0,1,0,0,1,0,0,1,0,0],
+  [0,0,0,0,0,1,0,0,1,0,0,1],
+
+  [0,0,0,1,1,1,0,0,0,1,1,1],
+  [0,0,0,1,0,1,1,0,1,1,0,1],
+
+  [0,0,0,1,1,1,1,0,1,1,1,1],
+
+  [0,0,0,1,1,1,1,1,1,1,1,1],
+
+  [0,0,0,1,1,1,1,1,1,0,0,0],
+  [0,0,0,0,0,0,1,1,1,1,1,1],
+
+  [0,0,0,0,1,0,0,0,1,0,0,0],
+  [0,0,0,0,1,0,1,0,0,0,0,0],
+  [0,0,0,0,0,0,1,0,0,0,1,0],
+  [0,0,0,0,0,0,0,0,1,0,1,0],
+
+  [0,0,0,0,1,0,1,0,1,0,0,0],
+  [0,0,0,0,1,0,0,0,1,0,1,0],
+  [0,0,0,0,0,0,1,0,1,0,1,0],
+  [0,0,0,0,1,0,1,0,0,0,1,0],
+
+  [0,0,0,0,1,0,1,0,1,0,1,0],
+
+  [1,1,1,0,0,0,0,0,0,0,0,0],
+  [1,1,1,1,1,1,1,1,1,1,1,1]
+];
+let currentPattern = []
 
 
-const chips = [];
 
-const startX = PADDING + CHIP_RADIUS;
-const startY = PADDING + CHIP_RADIUS;
 
-let patterni = 0
 
-for (let row = 0; row < ROWS; row++) {
-    if (row === 1) {
-        continue;
+
+function createChips(){
+    const startX = PADDING + CHIP_RADIUS;
+    const startY = PADDING + CHIP_RADIUS;
+    let chips = [];
+    let patterni = 0
+    for (let row = 0; row < ROWS; row++) {
+        if (row === 1) {
+            continue;
+        }
+        for (let col = 0; col < COLS; col++) {
+            const x = startX + col * (CHIP_RADIUS * 2 + GAP);
+            const y = startY + row * (CHIP_RADIUS * 2 + GAP);
+            chips.push(new Chip(x, y, CHIP_RADIUS, 'grey', currentPattern[patterni]));
+            patterni++;
+        }
     }
-    for (let col = 0; col < COLS; col++) {
-        const x = startX + col * (CHIP_RADIUS * 2 + GAP);
-        const y = startY + row * (CHIP_RADIUS * 2 + GAP);
-        chips.push(new Chip(x, y, CHIP_RADIUS, 'grey', pattern2[patterni]));
-        patterni++;
-    }
+    return chips
 }
-console.log(calculatePayout(pattern2))
 
 
 
@@ -94,6 +166,15 @@ function calculatePayout(pattern) {
     }
     return payout
 }
+
+function getRandomPattern() {
+    num = Math.floor(Math.random() * patterns.length);
+    currentPattern = patterns[num];
+    return;
+}
+
+
+
 
 
 
@@ -108,6 +189,8 @@ function resizeCanvas() {
 
 function render(){
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    getRandomPattern()
+    let chips = createChips()
     chips.forEach(chip => chip.draw(ctx));
 }
 
