@@ -23,6 +23,9 @@ background.style.margin = '0 auto';
 
 canvas.style.display = 'block';
 
+const startX = PADDING + CHIP_RADIUS;
+const startY = PADDING + CHIP_RADIUS;
+
 
 
 
@@ -139,8 +142,6 @@ let currentPattern = []
 
 
 function createChips(){
-    const startX = PADDING + CHIP_RADIUS;
-    const startY = PADDING + CHIP_RADIUS;
     let chips = [];
     let patterni = 0
     for (let row = 0; row < ROWS; row++) {
@@ -207,6 +208,57 @@ function submitAnswer() {
 
 
 
+function drawLines() {
+    const DOUBLE_LINE_GAP = 8;
+    const LINE_COLOUR = 'black';
+    const LINE_WIDTH = 4;
+    const HALF_CELL = (CHIP_RADIUS * 2 + GAP) / 2;
+
+    const leftX   = startX;
+    const rightX  = startX + (COLS - 1) * (CHIP_RADIUS * 2 + GAP);
+    const topY    = startY;
+    const middleY = startY + 2 * (CHIP_RADIUS * 2 + GAP);
+    const bottomY = startY + 4 * (CHIP_RADIUS * 2 + GAP);
+
+    ctx.strokeStyle = LINE_COLOUR;
+    ctx.lineWidth = LINE_WIDTH;
+
+    // left ver
+    ctx.beginPath();
+    ctx.moveTo(leftX, topY - HALF_CELL);
+    ctx.lineTo(leftX, bottomY + HALF_CELL);
+    ctx.stroke();
+
+    // right ver
+    ctx.beginPath();
+    ctx.moveTo(rightX, topY - HALF_CELL);
+    ctx.lineTo(rightX, bottomY + HALF_CELL);
+    ctx.stroke();
+
+    // double line
+    ctx.beginPath();
+    ctx.moveTo(leftX - HALF_CELL, topY - DOUBLE_LINE_GAP / 2);
+    ctx.lineTo(rightX + HALF_CELL, topY - DOUBLE_LINE_GAP / 2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(leftX - HALF_CELL, topY + DOUBLE_LINE_GAP / 2);
+    ctx.lineTo(rightX + HALF_CELL, topY + DOUBLE_LINE_GAP / 2);
+    ctx.stroke();
+
+    // middle hor
+    ctx.beginPath();
+    ctx.moveTo(leftX - HALF_CELL, middleY);
+    ctx.lineTo(rightX + HALF_CELL, middleY);
+    ctx.stroke();
+
+    // bottom hor
+    ctx.beginPath();
+    ctx.moveTo(leftX - HALF_CELL, bottomY);
+    ctx.lineTo(rightX + HALF_CELL, bottomY);
+    ctx.stroke();
+}
+
 
 
 
@@ -220,6 +272,7 @@ function resizeCanvas() {
 function render(){
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     getRandomPattern()
+    drawLines()
     console.log(calculatePayout(currentPattern))
     let chips = createChips()
     chips.forEach(chip => chip.draw(ctx));
