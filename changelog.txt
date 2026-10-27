@@ -4,3 +4,10 @@ Added pattern integration to pictureBets.js
 - Bets can be displayed, patterns are written in order the chips are initialised and each chip is given a 1/0 T/F value.
 - calculatePayout(pattern) works out the total of the bet given the current pattern and multiplies each 1 or 0 by its corresponding value in odds
 
+27.10.26 - 18:10
+
+Random patterns now match actual picture bets, patterns are created randomly.
+
+27.10.26 - 18:32
+
+Added an input and created the core function of the game - bets are calculated and inputted by user.

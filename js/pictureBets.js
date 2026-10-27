@@ -7,7 +7,7 @@ ctx = canvas.getContext('2d');
 // initial variables
 const ROWS = 5;
 const COLS = 3;
-const CHIP_RADIUS = 50;
+const CHIP_RADIUS = 40;
 const GAP = CHIP_RADIUS * 0.75;
 const PADDING = CHIP_RADIUS * 2;
 
@@ -161,8 +161,8 @@ function createChips(){
 
 function calculatePayout(pattern) {
     payout = 0
-    for (let i=0; i < chips.length; i++){
-        payout += pattern[i] * odds[i]
+    for (let i=0; i < 12; i++){
+        payout += (pattern[i] * odds[i])
     }
     return payout
 }
@@ -171,6 +171,36 @@ function getRandomPattern() {
     num = Math.floor(Math.random() * patterns.length);
     currentPattern = patterns[num];
     return;
+}
+
+
+
+
+const answerInput = document.getElementById('answerInput');
+const submitBtn = document.getElementById('submitBtn');
+const feedback = document.getElementById('feedback');
+
+function submitAnswer() {
+    const userAnswer = parseInt(answerInput.value);
+
+    if (isNaN(userAnswer)) {
+        feedback.textContent = 'Please enter a number.';
+        return;
+    }
+    if (userAnswer === calculatePayout(currentPattern)) {
+        feedback.innerHTML = 'Correct!'
+        setTimeout(() => {
+            answerInput.value = '';
+            feedback.innerHTML = '';
+            render()
+        }, 1000)
+    } else {
+        feedback.innerHTML = 'Wrong!'
+        setTimeout(() => {
+            answerInput.value = '';
+            feedback.innerHTML = '';
+        }, 1000)
+    }
 }
 
 
@@ -190,6 +220,7 @@ function resizeCanvas() {
 function render(){
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     getRandomPattern()
+    console.log(calculatePayout(currentPattern))
     let chips = createChips()
     chips.forEach(chip => chip.draw(ctx));
 }
@@ -197,7 +228,10 @@ function render(){
 
 // event listeners
 window.addEventListener('resize', resizeCanvas);
-
+submitBtn.addEventListener('click', submitAnswer);
+answerInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') submitAnswer();
+});
 
 
 
