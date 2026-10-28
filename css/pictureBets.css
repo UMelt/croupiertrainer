@@ -1,5 +1,5 @@
 #canvasBackground {
-    background-color: red;
+    background-color: #1d8141;
     margin: 0 auto;
 }
 
@@ -28,6 +28,13 @@
     font-weight: bold;
     min-height: 1.2em;
 }
+#timer {
+    padding: 8px;
+    font-size: 16px;
+    width: 200px;
+    text-align: center;
+}
+
 
 
 

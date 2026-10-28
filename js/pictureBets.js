@@ -7,15 +7,15 @@ ctx = canvas.getContext('2d');
 // initial variables
 const ROWS = 5;
 const COLS = 3;
-const CHIP_RADIUS = 40;
-const GAP = CHIP_RADIUS * 0.75;
-const PADDING = CHIP_RADIUS * 2;
+const CHIP_RADIUS = 45;
+const GAP = CHIP_RADIUS * 0.5;
+const PADDING = CHIP_RADIUS * 1;
 
 const gridW = COLS * (CHIP_RADIUS * 2) + (COLS - 1) * GAP;
 const gridH = ROWS * (CHIP_RADIUS * 2) + (ROWS - 1) * GAP;
 
 canvas.width = gridW + PADDING * 2;
-canvas.height = gridH + PADDING * 2;
+canvas.height = gridH + PADDING * 1.75;
 
 background.style.width = canvas.width + 'px';
 background.style.height = canvas.height + 'px';
@@ -24,7 +24,7 @@ background.style.margin = '0 auto';
 canvas.style.display = 'block';
 
 const startX = PADDING + CHIP_RADIUS;
-const startY = PADDING + CHIP_RADIUS;
+const startY = PADDING + CHIP_RADIUS * 0.25;
 
 
 
@@ -189,6 +189,7 @@ function submitAnswer() {
         return;
     }
     if (userAnswer === calculatePayout(currentPattern)) {
+        stopTimer()
         feedback.innerHTML = 'Correct!'
         setTimeout(() => {
             answerInput.value = '';
@@ -205,13 +206,15 @@ function submitAnswer() {
 }
 
 
-
-
-
 function drawLines() {
+
+
+
+
+
     const DOUBLE_LINE_GAP = 8;
-    const LINE_COLOUR = 'black';
-    const LINE_WIDTH = 4;
+    const LINE_COLOUR = 'white';
+    const LINE_WIDTH = 6;
     const HALF_CELL = (CHIP_RADIUS * 2 + GAP) / 2;
 
     const leftX   = startX;
@@ -223,41 +226,104 @@ function drawLines() {
     ctx.strokeStyle = LINE_COLOUR;
     ctx.lineWidth = LINE_WIDTH;
 
+
+
+    function drawNumbers() {
+        const centerX = (leftX + rightX) / 2;
+        const topZoneCenterY    = (topY + middleY) / 2;
+        const bottomZoneCenterY = (middleY + bottomY) / 2;
+
+        const numbers = [
+            ['16', '#ff2222', topZoneCenterY],
+            ['17', 'black',   bottomZoneCenterY],
+        ];
+
+        numbers.forEach(([label, colour, cy]) => {
+            ctx.save();
+            ctx.translate(centerX, cy);
+            ctx.rotate(Math.PI / 2);
+            ctx.fillStyle = colour;
+            ctx.font = `bold ${Math.round(CHIP_RADIUS)}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, 0, 0);
+            ctx.restore();
+        });
+    }
+
+    drawNumbers()
     // left ver
     ctx.beginPath();
-    ctx.moveTo(leftX, topY - HALF_CELL);
-    ctx.lineTo(leftX, bottomY + HALF_CELL);
+    ctx.moveTo(leftX, topY - DOUBLE_LINE_GAP);
+    ctx.lineTo(leftX, bottomY + HALF_CELL + HALF_CELL);
     ctx.stroke();
 
     // right ver
     ctx.beginPath();
-    ctx.moveTo(rightX, topY - HALF_CELL);
-    ctx.lineTo(rightX, bottomY + HALF_CELL);
+    ctx.moveTo(rightX, topY - DOUBLE_LINE_GAP);
+    ctx.lineTo(rightX, bottomY + HALF_CELL + HALF_CELL);
     ctx.stroke();
 
     // double line
     ctx.beginPath();
-    ctx.moveTo(leftX - HALF_CELL, topY - DOUBLE_LINE_GAP / 2);
-    ctx.lineTo(rightX + HALF_CELL, topY - DOUBLE_LINE_GAP / 2);
+    ctx.moveTo(leftX - HALF_CELL*2, topY - DOUBLE_LINE_GAP / 2);
+    ctx.lineTo(rightX + HALF_CELL*2, topY - DOUBLE_LINE_GAP / 2);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(leftX - HALF_CELL, topY + DOUBLE_LINE_GAP / 2);
-    ctx.lineTo(rightX + HALF_CELL, topY + DOUBLE_LINE_GAP / 2);
+    ctx.moveTo(leftX - HALF_CELL*2, topY + DOUBLE_LINE_GAP / 2);
+    ctx.lineTo(rightX + HALF_CELL*2, topY + DOUBLE_LINE_GAP / 2);
     ctx.stroke();
 
     // middle hor
     ctx.beginPath();
-    ctx.moveTo(leftX - HALF_CELL, middleY);
-    ctx.lineTo(rightX + HALF_CELL, middleY);
+    ctx.moveTo(leftX - HALF_CELL*2, middleY);
+    ctx.lineTo(rightX + HALF_CELL*2, middleY);
     ctx.stroke();
 
     // bottom hor
     ctx.beginPath();
-    ctx.moveTo(leftX - HALF_CELL, bottomY);
-    ctx.lineTo(rightX + HALF_CELL, bottomY);
+    ctx.moveTo(leftX - HALF_CELL*2, bottomY);
+    ctx.lineTo(rightX + HALF_CELL*2, bottomY);
     ctx.stroke();
 }
+
+
+
+
+// timer functions
+
+let startTime = null;
+let timerInterval = null;
+
+function startTimer() {
+    resetTimer()
+    startTime = Date.now();
+    timerInterval = setInterval(updateTimer, 1000);
+}
+
+function stopTimer() {
+    clearInterval(timerInterval);
+}
+
+function resetTimer() {
+    stopTimer();
+    document.getElementById('timer').textContent = '0s';
+}
+
+function updateTimer() {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    
+    if (elapsed < 60) {
+        document.getElementById('timer').textContent = `${elapsed}s`;
+    } else {
+        const mins = Math.floor(elapsed / 60);
+        const secs = elapsed % 60;
+        document.getElementById('timer').textContent = `${mins}m ${secs}s`;
+    }
+}
+
+
 
 
 
@@ -270,6 +336,7 @@ function resizeCanvas() {
 
 
 function render(){
+    startTimer()
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     getRandomPattern()
     drawLines()
