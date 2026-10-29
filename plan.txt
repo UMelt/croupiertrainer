@@ -67,3 +67,33 @@
 
 The current picture bets trainer works but the code functions like shit, rewrite it completely. Use it as a base but rewrite the code to be much nicer looking.
     I also need to work on separating the functions, the £1 more should be used for the picture bets trainer and the rest for the general bet trainer, this is where the difficulties will come in.
+
+----- pictureBets.js -----
+
+Edit the timer to support calculating an average
+I want each different picture bet to have its own average tracked, that way we can give detailed feedback
+└── Display in a table each picture bet and its average time, slowest at the top.
+└── I think I need to implement the DB for this, maybe start giving that some thought.
+Start button to actually begin the training
+Info card on one side displaying the picture bet and the speed it was done in
+Make the chips look nicer.
+
+
+I need to get this out of my head before I explode.
+
+I have found the fundamentals of PostgreSQL and Express, they are located in ./other/sql-sandbox
+I can also make use of non-persistent browser Local Storage.
+
+Features I want to implement
+
+- Start button, End button
+- A small list on the left side that shows the previous 3 picture bets completed, and the time taken to do them in.
+    - Maybe include the user's average time for that picture bet?
+- A scrollable list on the right that displays every TYPE of picture bet, some types have multiple manifestations, and the user's average time for each.
+    - List should display the picture bet, its name (?), value and average time.
+    - List should be ordered with the slowest one first
+    - List should update with each entry
+        - Average time data should be stored in the database.
+        - Taken from the database when the browser is initialised and kept in Local Storage.
+        - Data is then updated consistently in Local Storage
+        - When the user leaves the page, it should be downloaded from Local Storage and sent to the database.
