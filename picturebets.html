@@ -14,20 +14,24 @@
   <li><a href="generalbets.html">Bets</a></li>
 </ul>
 
-<h2>Picture Bets</h2>
-
-<p>Some text on the website.</p>
 
 
-<div id="canvasBackground">
-  <canvas id="betsCanvas"></canvas>
+<div id="trainer">
+  <div id="recentPanel"></div>
+  <div id="centerSection">
+    <div id="canvasBackground">
+      <canvas id="betsCanvas"></canvas>
+    </div>
+    <div id="answerArea">
+      <p id="timer">0s</p>
+      <input type="number" id="answerInput" placeholder="Enter payout" />
+      <button id="submitBtn">Submit</button>
+      <p id="feedback"></p>
+    </div>
+  </div>
+  <div id="slowestPanel"></div>
 </div>
-<div id="answerArea">
-    <p id="timer">0s</p>
-    <input type="number" id="answerInput" placeholder="Enter payout" />
-    <button id="submitBtn">Submit</button>
-    <p id="feedback"></p>
-</div>
+
 
 
 

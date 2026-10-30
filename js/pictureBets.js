@@ -4,7 +4,7 @@ background = document.getElementById("canvasBackground")
 ctx = canvas.getContext('2d');
 
 
-// initial variables
+// ----- Globals -----
 const ROWS = 5;
 const COLS = 3;
 const CHIP_RADIUS = 45;
@@ -28,7 +28,7 @@ const startY = PADDING + CHIP_RADIUS * 0.25;
 
 
 
-
+// ----- Chip Initialisation -----
 class Chip {
 
     // const chip = {
@@ -62,95 +62,6 @@ class Chip {
     }
 }
 
-const odds = [5, 11, 5, 8, 17, 8, 17, 35, 17, 8, 17, 8]
-
-const patterns = [
-    // Lollipop
-  [0,0,0,0,1,0,0,1,0,0,0,0],
-  [0,0,0,0,0,0,1,1,0,0,0,0],
-  [0,0,0,0,0,0,0,1,1,0,0,0],
-  [0,0,0,0,0,0,0,1,0,0,1,0],
-    // Bone
-  [0,0,0,0,1,0,1,1,0,0,0,0],
-  [0,0,0,0,1,0,0,1,1,0,0,0],
-  [0,0,0,0,1,0,0,1,0,0,1,0],
-  [0,0,0,0,0,0,1,1,1,0,0,0],
-    // Tetris
-  [0,0,0,0,1,0,1,1,1,0,0,0],
-  [0,0,0,0,1,0,0,1,1,0,1,0],
-  [0,0,0,0,0,0,1,1,1,0,1,0],
-  [0,0,0,0,1,0,1,1,0,0,1,0],
-    // Plus
-  [0,0,0,0,1,0,1,1,1,0,1,0],
-    // Diagonal
-  [0,0,0,1,0,0,0,1,0,0,0,0],
-  [0,0,0,0,0,1,0,1,0,0,0,0],
-  [0,0,0,0,0,0,0,1,0,1,0,0],
-  [0,0,0,0,0,0,0,1,0,0,0,1],
-    // Mickey Mouse
-  [0,0,0,1,0,1,0,1,0,0,0,0],
-  [0,0,0,1,0,0,0,1,0,1,0,0],
-  [0,0,0,0,0,0,0,1,0,1,0,1],
-  [0,0,0,0,0,1,0,1,0,0,0,1],
-    // Claw
-  [0,0,0,1,0,1,0,1,0,0,0,1],
-  [0,0,0,1,0,1,0,1,0,1,0,0],
-  [0,0,0,0,0,1,0,1,0,1,0,1],
-  [0,0,0,1,0,0,0,1,0,1,0,1],
-    // Five
-  [0,0,0,1,0,1,0,1,0,1,0,1],
-    // Corners
-  [0,0,0,1,0,1,0,0,0,1,0,1],
-    // Domino
-  [0,0,0,1,1,0,0,0,0,0,0,0],
-  [0,0,0,1,0,0,1,0,0,0,0,0],
-  [0,0,0,0,1,1,0,0,0,0,0,0],
-  [0,0,0,0,0,1,0,0,1,0,0,0],
-  [0,0,0,0,0,0,0,0,1,0,0,1],
-  [0,0,0,0,0,0,0,0,0,0,1,1],
-  [0,0,0,0,0,0,0,0,0,1,1,0],
-  [0,0,0,0,0,0,1,0,0,1,0,0],
-    // Triple
-  [0,0,0,1,1,1,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,1,1,1],
-  [0,0,0,1,0,0,1,0,0,1,0,0],
-  [0,0,0,0,0,1,0,0,1,0,0,1],
-    // Ladder
-  [0,0,0,1,1,1,0,0,0,1,1,1],
-  [0,0,0,1,0,1,1,0,1,1,0,1],
-    // Square
-  [0,0,0,1,1,1,1,0,1,1,1,1],
-    // Nine
-  [0,0,0,1,1,1,1,1,1,1,1,1],
-    // Brick
-  [0,0,0,1,1,1,1,1,1,0,0,0],
-  [0,0,0,0,0,0,1,1,1,1,1,1],
-  [0,0,0,1,1,0,1,1,0,1,1,0],
-  [0,0,0,0,1,1,0,1,1,0,1,1],
-    // Eyes
-  [0,0,0,0,1,0,0,0,1,0,0,0],
-  [0,0,0,0,1,0,1,0,0,0,0,0],
-  [0,0,0,0,0,0,1,0,0,0,1,0],
-  [0,0,0,0,0,0,0,0,1,0,1,0],
-    // Mickey Mouse
-  [0,0,0,0,1,0,1,0,1,0,0,0],
-  [0,0,0,0,1,0,0,0,1,0,1,0],
-  [0,0,0,0,0,0,1,0,1,0,1,0],
-  [0,0,0,0,1,0,1,0,0,0,1,0],
-    // Diamond
-  [0,0,0,0,1,0,1,0,1,0,1,0],
-    // Edge
-  [1,1,1,0,0,0,0,0,0,0,0,0],
-    // Full House
-  [1,1,1,1,1,1,1,1,1,1,1,1]
-];
-let currentPattern = []
-
-
-
-
-
-
 function createChips(){
     let chips = [];
     let patterni = 0
@@ -161,13 +72,97 @@ function createChips(){
         for (let col = 0; col < COLS; col++) {
             const x = startX + col * (CHIP_RADIUS * 2 + GAP);
             const y = startY + row * (CHIP_RADIUS * 2 + GAP);
-            chips.push(new Chip(x, y, CHIP_RADIUS, 'grey', currentPattern[patterni]));
+            chips.push(new Chip(x, y, CHIP_RADIUS, 'grey', currentPattern.slots[patterni]));
             patterni++;
         }
     }
     return chips
 }
 
+
+// ----- Chip Value / Pattern -----
+const odds = [5, 11, 5, 8, 17, 8, 17, 35, 17, 8, 17, 8]
+
+const patterns = [
+  // Lollipop
+  { type: 'Lollipop', slots: [0,0,0,0,1,0,0,1,0,0,0,0] },
+  { type: 'Lollipop', slots: [0,0,0,0,0,0,1,1,0,0,0,0] },
+  { type: 'Lollipop', slots: [0,0,0,0,0,0,0,1,1,0,0,0] },
+  { type: 'Lollipop', slots: [0,0,0,0,0,0,0,1,0,0,1,0] },
+  // Bone
+  { type: 'Bone', slots: [0,0,0,0,1,0,1,1,0,0,0,0] },
+  { type: 'Bone', slots: [0,0,0,0,1,0,0,1,1,0,0,0] },
+  { type: 'Bone', slots: [0,0,0,0,1,0,0,1,0,0,1,0] },
+  { type: 'Bone', slots: [0,0,0,0,0,0,1,1,1,0,0,0] },
+  // Tetris
+  { type: 'Tetris', slots: [0,0,0,0,1,0,1,1,1,0,0,0] },
+  { type: 'Tetris', slots: [0,0,0,0,1,0,0,1,1,0,1,0] },
+  { type: 'Tetris', slots: [0,0,0,0,0,0,1,1,1,0,1,0] },
+  { type: 'Tetris', slots: [0,0,0,0,1,0,1,1,0,0,1,0] },
+  // Plus
+  { type: 'Plus', slots: [0,0,0,0,1,0,1,1,1,0,1,0] },
+  // Diagonal
+  { type: 'Diagonal', slots: [0,0,0,1,0,0,0,1,0,0,0,0] },
+  { type: 'Diagonal', slots: [0,0,0,0,0,1,0,1,0,0,0,0] },
+  { type: 'Diagonal', slots: [0,0,0,0,0,0,0,1,0,1,0,0] },
+  { type: 'Diagonal', slots: [0,0,0,0,0,0,0,1,0,0,0,1] },
+  // Mickey Mouse
+  { type: 'Mickey Mouse', slots: [0,0,0,1,0,1,0,1,0,0,0,0] },
+  { type: 'Mickey Mouse', slots: [0,0,0,1,0,0,0,1,0,1,0,0] },
+  { type: 'Mickey Mouse', slots: [0,0,0,0,0,0,0,1,0,1,0,1] },
+  { type: 'Mickey Mouse', slots: [0,0,0,0,0,1,0,1,0,0,0,1] },
+  { type: 'Mickey Mouse', slots: [0,0,0,0,1,0,1,0,1,0,0,0] },
+  { type: 'Mickey Mouse', slots: [0,0,0,0,1,0,0,0,1,0,1,0] },
+  { type: 'Mickey Mouse', slots: [0,0,0,0,0,0,1,0,1,0,1,0] },
+  { type: 'Mickey Mouse', slots: [0,0,0,0,1,0,1,0,0,0,1,0] },
+  // Claw
+  { type: 'Claw', slots: [0,0,0,1,0,1,0,1,0,0,0,1] },
+  { type: 'Claw', slots: [0,0,0,1,0,1,0,1,0,1,0,0] },
+  { type: 'Claw', slots: [0,0,0,0,0,1,0,1,0,1,0,1] },
+  { type: 'Claw', slots: [0,0,0,1,0,0,0,1,0,1,0,1] },
+  // Five
+  { type: 'Five', slots: [0,0,0,1,0,1,0,1,0,1,0,1] },
+  // Corners
+  { type: 'Corners', slots: [0,0,0,1,0,1,0,0,0,1,0,1] },
+  // Domino
+  { type: 'Domino', slots: [0,0,0,1,1,0,0,0,0,0,0,0] },
+  { type: 'Domino', slots: [0,0,0,1,0,0,1,0,0,0,0,0] },
+  { type: 'Domino', slots: [0,0,0,0,1,1,0,0,0,0,0,0] },
+  { type: 'Domino', slots: [0,0,0,0,0,1,0,0,1,0,0,0] },
+  { type: 'Domino', slots: [0,0,0,0,0,0,0,0,1,0,0,1] },
+  { type: 'Domino', slots: [0,0,0,0,0,0,0,0,0,0,1,1] },
+  { type: 'Domino', slots: [0,0,0,0,0,0,0,0,0,1,1,0] },
+  { type: 'Domino', slots: [0,0,0,0,0,0,1,0,0,1,0,0] },
+  // Triple
+  { type: 'Triple', slots: [0,0,0,1,1,1,0,0,0,0,0,0] },
+  { type: 'Triple', slots: [0,0,0,0,0,0,0,0,0,1,1,1] },
+  { type: 'Triple', slots: [0,0,0,1,0,0,1,0,0,1,0,0] },
+  { type: 'Triple', slots: [0,0,0,0,0,1,0,0,1,0,0,1] },
+  // Ladder
+  { type: 'Ladder', slots: [0,0,0,1,1,1,0,0,0,1,1,1] },
+  { type: 'Ladder', slots: [0,0,0,1,0,1,1,0,1,1,0,1] },
+  // Square
+  { type: 'Square', slots: [0,0,0,1,1,1,1,0,1,1,1,1] },
+  // Nine
+  { type: 'Nine', slots: [0,0,0,1,1,1,1,1,1,1,1,1] },
+  // Brick
+  { type: 'Brick', slots: [0,0,0,1,1,1,1,1,1,0,0,0] },
+  { type: 'Brick', slots: [0,0,0,0,0,0,1,1,1,1,1,1] },
+  { type: 'Brick', slots: [0,0,0,1,1,0,1,1,0,1,1,0] },
+  { type: 'Brick', slots: [0,0,0,0,1,1,0,1,1,0,1,1] },
+  // Eyes
+  { type: 'Eyes', slots: [0,0,0,0,1,0,0,0,1,0,0,0] },
+  { type: 'Eyes', slots: [0,0,0,0,1,0,1,0,0,0,0,0] },
+  { type: 'Eyes', slots: [0,0,0,0,0,0,1,0,0,0,1,0] },
+  { type: 'Eyes', slots: [0,0,0,0,0,0,0,0,1,0,1,0] },
+  // Diamond
+  { type: 'Diamond', slots: [0,0,0,0,1,0,1,0,1,0,1,0] },
+  // Edge
+  { type: 'Edge', slots: [1,1,1,0,0,0,0,0,0,0,0,0] },
+  // Full House
+  { type: 'Full House', slots: [1,1,1,1,1,1,1,1,1,1,1,1] }
+];
+let currentPattern = []
 
 
 function calculatePayout(pattern) {
@@ -186,6 +181,7 @@ function getRandomPattern() {
 
 
 
+// ----- Page Logic -----
 
 const answerInput = document.getElementById('answerInput');
 const submitBtn = document.getElementById('submitBtn');
@@ -194,12 +190,16 @@ const feedback = document.getElementById('feedback');
 function submitAnswer() {
     const userAnswer = parseInt(answerInput.value);
 
+
     if (isNaN(userAnswer)) {
         feedback.textContent = 'Please enter a number.';
         return;
     }
-    if (userAnswer === calculatePayout(currentPattern)) {
-        stopTimer()
+    if (userAnswer === calculatePayout(currentPattern.slots)) {
+        const elapsed = stopTimer();
+        setNewAverageTime(elapsed);
+        setSlowest();
+
         feedback.innerHTML = 'Correct!'
         setTimeout(() => {
             answerInput.value = '';
@@ -215,6 +215,47 @@ function submitAnswer() {
     }
 }
 
+function setNewAverageTime(elapsed) {
+    const seconds = Math.round(elapsed / 100) / 10;
+    const stats = JSON.parse(localStorage.getItem('stats')) || {};
+
+    if (!stats[currentPattern.type]) {
+        stats[currentPattern.type] = {averageTime: seconds, timesCompleted: 1}
+    } else {
+        currentAvgTime = stats[currentPattern.type].averageTime
+        currentTimComp = stats[currentPattern.type].timesCompleted
+        const newAverage = ((currentAvgTime * currentTimComp) + seconds) / (currentTimComp + 1);
+
+        stats[currentPattern.type] = {averageTime: Math.round(newAverage * 10) / 10, timesCompleted: currentTimComp+1}
+    }
+    localStorage.setItem('stats', JSON.stringify(stats));
+}
+
+function getSlowest() {
+
+    const stats = JSON.parse(localStorage.getItem('stats')) || {};
+
+    const statsArray = Object.entries(stats);
+    statsArray.sort(function(a, b) {
+        return b[1].averageTime - a[1].averageTime;
+    });
+
+    return statsArray.slice(0, 3);
+}
+
+function setSlowest() {
+    const div = document.getElementById('slowestPanel');
+    const slowest = getSlowest();
+    div.innerHTML = '';
+
+    for (const [type, data] of slowest) {
+        div.innerHTML += `<p>${type}: ${data.averageTime}s</p>`;
+    }
+}
+
+
+
+// ----- Cosmetic Functions -----
 
 function drawLines() {
 
@@ -308,47 +349,6 @@ function drawLines() {
     ctx.lineTo(rightX + HALF_CELL*2, bottomY);
     ctx.stroke();
 }
-
-
-
-
-// timer functions
-
-let startTime = null;
-let timerInterval = null;
-
-function startTimer() {
-    resetTimer()
-    startTime = Date.now();
-    timerInterval = setInterval(updateTimer, 1000);
-}
-
-function stopTimer() {
-    clearInterval(timerInterval);
-}
-
-function resetTimer() {
-    stopTimer();
-    document.getElementById('timer').textContent = '0s';
-}
-
-function updateTimer() {
-    const elapsed = Math.floor((Date.now() - startTime) / 1000);
-    
-    if (elapsed < 60) {
-        document.getElementById('timer').textContent = `${elapsed}s`;
-    } else {
-        const mins = Math.floor(elapsed / 60);
-        const secs = elapsed % 60;
-        document.getElementById('timer').textContent = `${mins}m ${secs}s`;
-    }
-}
-
-
-
-
-
-
 function resizeCanvas() {
     canvas.width = window.innerWidth * 0.5;
     canvas.height = window.innerHeight * 0.8;
@@ -356,6 +356,39 @@ function resizeCanvas() {
 }
 
 
+
+// ----- Timer Functions -----
+
+let startTime = null;
+let timerInterval = null;
+
+function startTimer() {
+  clearInterval(timerInterval);
+  startTime = Date.now();
+  document.getElementById('timer').textContent = '0s';
+  timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    if (elapsed < 60) {
+      document.getElementById('timer').textContent = `${elapsed}s`;
+    } else {
+      document.getElementById('timer').textContent = `${Math.floor(elapsed / 60)}m ${elapsed % 60}s`;
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  return Date.now() - startTime;
+}
+
+
+
+
+
+
+
+
+// ----- Final RENDER Function -----
 function render(){
     startTimer()
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -382,9 +415,3 @@ answerInput.addEventListener('keydown', (e) => {
 
 render();
 resizeCanvas(); 
-
-// setTimeout(() => {
-//     chip.x = 400
-//     chip.colour = 'red'
-//     render()
-// }, 5000)
