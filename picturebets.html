@@ -16,17 +16,38 @@
 
 
 
+<div id="infoOverlay">
+  <div id="infoCard">
+    <button id="infoClose">✕</button>
+    <h2>How to use</h2>
+    <p>This is the American Roulette Picture Bet Trainer.<br><br>
+      Start by pressing the "Start" button, the training session will begin immediately.<br><br>
+      Your job is to calculate the payout of the bet as if 17 Black is the winning number.<br><br>
+      The double line at the top represents the street and sixlines, the edge of the layout. <br><br>
+      The panel on the left shows your 3 recent, correct calculations. <br><br>
+      The panel on the right shows your 3 patterns with the slowest average time. <br><br>
+      Press the Start button or "S" to start. <br><br>
+      Press the Stop button or "Escape" to stop. <br><br>
+      Good luck! 
+    </p>
+  </div>
+</div>
+
+
 <div id="trainer">
   <div id="recentPanel"></div>
   <div id="centerSection">
+    <button id="helpBtn">?</button>
+
     <div id="canvasBackground">
       <canvas id="betsCanvas"></canvas>
+      <button id="startBtn">Start</button>
     </div>
     <div id="answerArea">
       <p id="timer">0s</p>
       <input type="number" id="answerInput" placeholder="Enter payout" />
       <button id="submitBtn">Submit</button>
-      <p id="feedback"></p>
+      <button id="stopBtn">Stop</button>
     </div>
   </div>
   <div id="slowestPanel"></div>

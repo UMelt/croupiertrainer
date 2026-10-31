@@ -185,14 +185,39 @@ function getRandomPattern() {
 
 const answerInput = document.getElementById('answerInput');
 const submitBtn = document.getElementById('submitBtn');
-const feedback = document.getElementById('feedback');
+const timer = document.getElementById('timer');
+
+const startBtn = document.getElementById('startBtn');
+const stopBtn = document.getElementById('stopBtn');
+
+function startGame() {
+    startBtn.style.display = 'none';
+    answerInput.style.display = 'block'
+    stopBtn.style.display = 'inline-block';
+    submitBtn.style.display = 'inline-block';
+    timer.style.display = 'block'
+    render();
+}
+
+function stopGame() {
+    startBtn.style.display = 'block';
+    stopBtn.style.display = 'none';
+    submitBtn.style.display = 'none'
+    answerInput.style.display = 'none'
+    timer.style.display = 'none';
+    answerInput.innerHTML = "";
+    timer.innerHTML = "";
+    stopTimer();
+}
+
+
 
 function submitAnswer() {
     const userAnswer = parseInt(answerInput.value);
 
 
     if (isNaN(userAnswer)) {
-        feedback.textContent = 'Please enter a number.';
+        timer.textContent = 'Please enter a number.';
         return;
     }
     if (userAnswer === calculatePayout(currentPattern.slots)) {
@@ -200,17 +225,19 @@ function submitAnswer() {
         setNewAverageTime(elapsed);
         setSlowest();
 
-        feedback.innerHTML = 'Correct!'
+        timer.innerHTML = 'Correct!'
         setTimeout(() => {
             answerInput.value = '';
-            feedback.innerHTML = '';
+            timer.innerHTML = '';
+            getRecent(elapsed);
             render()
         }, 1000)
     } else {
-        feedback.innerHTML = 'Wrong!'
+        clearInterval(timerInterval);
+        timer.innerHTML = 'Wrong!';
         setTimeout(() => {
             answerInput.value = '';
-            feedback.innerHTML = '';
+            startTimer();
         }, 1000)
     }
 }
@@ -244,14 +271,71 @@ function getSlowest() {
 }
 
 function setSlowest() {
-    const div = document.getElementById('slowestPanel');
+    const slowestPanel = document.getElementById('slowestPanel');
     const slowest = getSlowest();
-    div.innerHTML = '';
+    slowestPanel.innerHTML = '';
 
     for (const [type, data] of slowest) {
-        div.innerHTML += `<p>${type}: ${data.averageTime}s</p>`;
+        if (![type, data]) continue;
+        const imageName = type.replace(/\s+/g, '');
+        slowestPanel.innerHTML += `
+            <div class="recentEntry">
+                <img src="./img/${imageName}.png" alt="${type}" />
+                <div class="recentInfo">
+                    <p class="recentName">${type}</p>
+                    <p class="recentTimes">Avg: ${data.averageTime}s</p>
+                    <p class="recentAvg">Completed: ${data.timesCompleted}</p>
+                </div>
+            </div>
+        `; 
     }
 }
+
+let recent = new Array(3)
+function getRecent(elapsed) {
+    // queue data structure, never actually coded one before.
+    let entry = currentPattern;
+    let stats = JSON.parse(localStorage.getItem("stats")) || {};
+    let pData = stats[entry.type];
+    // dont need a presence check for pdata coz its only ever being used after pdata has been used.
+    let newData = {
+        type: currentPattern.type,
+        averageTime: pData.averageTime,
+        timesCompleted: pData.timesCompleted,
+        timeTaken: (Math.round(elapsed / 100) / 10)
+    }
+
+    function push(data) {
+        recent[2] = recent[1];
+        recent[1] = recent[0];
+        recent[0] = data;
+    }
+
+    push(newData);
+    setRecent();
+}
+
+function setRecent() {
+    const recentPanel = document.getElementById('recentPanel');
+    recentPanel.innerHTML = '';
+
+    for (const entry of recent) {
+        if (!entry) continue;
+        const imageName = entry.type.replace(/\s+/g, '');
+        recentPanel.innerHTML += `
+            <div class="recentEntry">
+                <img src="./img/${imageName}.png" alt="${entry.type}" />
+                <div class="recentInfo">
+                    <p class="recentName">${entry.type}</p>
+                    <p class="recentTime">${entry.timeTaken}s</p>
+                    <p class="recentAvg">Avg: ${entry.averageTime}s</p>
+                </div>
+            </div>
+        `;
+    }
+}
+
+
 
 
 
@@ -352,7 +436,6 @@ function drawLines() {
 function resizeCanvas() {
     canvas.width = window.innerWidth * 0.5;
     canvas.height = window.innerHeight * 0.8;
-    render();
 }
 
 
@@ -361,24 +444,26 @@ function resizeCanvas() {
 
 let startTime = null;
 let timerInterval = null;
+let pauseDisplay = false;
 
 function startTimer() {
-  clearInterval(timerInterval);
-  startTime = Date.now();
-  document.getElementById('timer').textContent = '0s';
-  timerInterval = setInterval(() => {
-    const elapsed = Math.floor((Date.now() - startTime) / 1000);
-    if (elapsed < 60) {
-      document.getElementById('timer').textContent = `${elapsed}s`;
-    } else {
-      document.getElementById('timer').textContent = `${Math.floor(elapsed / 60)}m ${elapsed % 60}s`;
-    }
-  }, 1000);
+    clearInterval(timerInterval);
+    startTime = Date.now();
+    document.getElementById('timer').textContent = '0s';
+    timerInterval = setInterval(() => {
+        if (pauseDisplay) return;
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        if (elapsed < 60) {
+            timer.textContent = `${elapsed}s`;
+        } else {
+            timer.textContent = `${Math.floor(elapsed / 60)}m ${elapsed % 60}s`;
+        }
+    }, 1000);
 }
 
 function stopTimer() {
-  clearInterval(timerInterval);
-  return Date.now() - startTime;
+    clearInterval(timerInterval);
+    return Date.now() - startTime;
 }
 
 
@@ -406,12 +491,15 @@ submitBtn.addEventListener('click', submitAnswer);
 answerInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') submitAnswer();
 });
-
-
-
-
-
-// final functions
-
-render();
-resizeCanvas(); 
+document.getElementById('infoClose').addEventListener('click', () => {
+  document.getElementById('infoOverlay').style.display = 'none';
+});
+document.getElementById('helpBtn').addEventListener('click', () => {
+  document.getElementById('infoOverlay').style.display = 'flex';
+});
+startBtn.addEventListener('click', startGame);
+stopBtn.addEventListener('click', stopGame);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 's') startGame();
+  if (e.key === 'Escape') stopGame();
+});
