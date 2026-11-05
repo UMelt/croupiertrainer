@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "other/Bet Trainer Prototype"
+		},
+		{
+			"path": "other/sql-sandbox"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "dissertation"
+	}
+}

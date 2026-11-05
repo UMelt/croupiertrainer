@@ -4,7 +4,6 @@ background = document.getElementById("canvasBackground")
 ctx = canvas.getContext('2d');
 
 
-// ----- Globals -----
 const ROWS = 5;
 const COLS = 3;
 const CHIP_RADIUS = 45;
@@ -28,7 +27,6 @@ const startY = PADDING + CHIP_RADIUS * 0.25;
 
 
 
-// ----- Chip Initialisation -----
 class Chip {
 
     // const chip = {
@@ -80,7 +78,6 @@ function createChips(){
 }
 
 
-// ----- Chip Value / Pattern -----
 const odds = [5, 11, 5, 8, 17, 8, 17, 35, 17, 8, 17, 8]
 
 const patterns = [
@@ -181,7 +178,6 @@ function getRandomPattern() {
 
 
 
-// ----- Page Logic -----
 
 const answerInput = document.getElementById('answerInput');
 const submitBtn = document.getElementById('submitBtn');
@@ -339,7 +335,6 @@ function setRecent() {
 
 
 
-// ----- Cosmetic Functions -----
 
 function drawLines() {
 
@@ -440,7 +435,6 @@ function resizeCanvas() {
 
 
 
-// ----- Timer Functions -----
 
 let startTime = null;
 let timerInterval = null;
@@ -473,7 +467,6 @@ function stopTimer() {
 
 
 
-// ----- Final RENDER Function -----
 function render(){
     startTimer()
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -485,7 +478,6 @@ function render(){
 }
 
 
-// event listeners
 window.addEventListener('resize', resizeCanvas);
 submitBtn.addEventListener('click', submitAnswer);
 answerInput.addEventListener('keydown', (e) => {
