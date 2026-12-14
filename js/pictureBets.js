@@ -1,7 +1,14 @@
+// global variables
 
-canvas = document.getElementById("betsCanvas");
-background = document.getElementById("canvasBackground")
-ctx = canvas.getContext('2d');
+const canvas = document.getElementById("betsCanvas");
+const background = document.getElementById("canvasBackground")
+const ctx = canvas.getContext('2d');
+const answerInput = document.getElementById('answerInput');
+const submitBtn = document.getElementById('submitBtn');
+const timer = document.getElementById('timer');
+
+const startBtn = document.getElementById('startBtn');
+const stopBtn = document.getElementById('stopBtn');
 
 
 const ROWS = 5;
@@ -24,59 +31,6 @@ canvas.style.display = 'block';
 
 const startX = PADDING + CHIP_RADIUS;
 const startY = PADDING + CHIP_RADIUS * 0.25;
-
-
-
-class Chip {
-
-    // const chip = {
-    //     x: 200,
-    //     y: 200,
-    //     radius: 50,
-    //     colour: 'teal'
-    // };
-
-    constructor(x, y, radius, colour, value) {
-        this.x = x;
-        this.y = y;
-        this.radius = radius;
-        this.colour = colour;
-        this.value = value;
-    }
-
-    draw(ctx) {
-        if (this.value != 0){
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = this.colour
-            ctx.fill()
-
-            // ctx.fillStyle = 'white';
-            // ctx.font = `bold ${this.radius}px Arial`;
-            // ctx.textAlign = 'center';
-            // ctx.textBaseline = 'middle';
-            // ctx.fillText(this.value, this.x, this.y);
-        }
-    }
-}
-
-function createChips(){
-    let chips = [];
-    let patterni = 0
-    for (let row = 0; row < ROWS; row++) {
-        if (row === 1) {
-            continue;
-        }
-        for (let col = 0; col < COLS; col++) {
-            const x = startX + col * (CHIP_RADIUS * 2 + GAP);
-            const y = startY + row * (CHIP_RADIUS * 2 + GAP);
-            chips.push(new Chip(x, y, CHIP_RADIUS, 'grey', currentPattern.slots[patterni]));
-            patterni++;
-        }
-    }
-    return chips
-}
-
 
 const odds = [5, 11, 5, 8, 17, 8, 17, 35, 17, 8, 17, 8]
 
@@ -162,6 +116,165 @@ const patterns = [
 let currentPattern = []
 
 
+
+
+// game initialisation
+
+function drawLines() {
+
+
+
+
+
+    const DOUBLE_LINE_GAP = 8;
+    const LINE_COLOUR = 'white';
+    const LINE_WIDTH = 6;
+    const HALF_CELL = (CHIP_RADIUS * 2 + GAP) / 2;
+
+    const leftX   = startX;
+    const rightX  = startX + (COLS - 1) * (CHIP_RADIUS * 2 + GAP);
+    const topY    = startY;
+    const middleY = startY + 2 * (CHIP_RADIUS * 2 + GAP);
+    const bottomY = startY + 4 * (CHIP_RADIUS * 2 + GAP);
+
+    ctx.strokeStyle = LINE_COLOUR;
+    ctx.lineWidth = LINE_WIDTH;
+
+
+
+    function drawNumbers() {
+        const centerX = (leftX + rightX) / 2;
+        const topZoneCenterY    = (topY + middleY) / 2;
+        const bottomZoneCenterY = (middleY + bottomY) / 2;
+
+        const numbers = [
+            ['16', '#ff2222', topZoneCenterY],
+            ['17', 'black',   bottomZoneCenterY],
+        ];
+
+        numbers.forEach(([label, colour, cy]) => {
+        ctx.save();
+        ctx.translate(centerX, cy);
+        ctx.rotate(Math.PI / 2);
+        ctx.font = `bold ${Math.round(CHIP_RADIUS * 2)}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // white outline first
+        ctx.strokeStyle = 'white';
+        ctx.lineWidth = 3;
+        ctx.lineJoin = 'round';
+        ctx.strokeText(label, 0, 0);
+
+        // colour fill on top
+        ctx.fillStyle = colour;
+        ctx.fillText(label, 0, 0);
+
+        ctx.restore();
+        });
+
+
+    }
+
+    drawNumbers()
+    // left ver
+    ctx.beginPath();
+    ctx.moveTo(leftX, topY - DOUBLE_LINE_GAP);
+    ctx.lineTo(leftX, bottomY + HALF_CELL + HALF_CELL);
+    ctx.stroke();
+
+    // right ver
+    ctx.beginPath();
+    ctx.moveTo(rightX, topY - DOUBLE_LINE_GAP);
+    ctx.lineTo(rightX, bottomY + HALF_CELL + HALF_CELL);
+    ctx.stroke();
+
+    // double line
+    ctx.beginPath();
+    ctx.moveTo(leftX - HALF_CELL*2, topY - DOUBLE_LINE_GAP / 2);
+    ctx.lineTo(rightX + HALF_CELL*2, topY - DOUBLE_LINE_GAP / 2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(leftX - HALF_CELL*2, topY + DOUBLE_LINE_GAP / 2);
+    ctx.lineTo(rightX + HALF_CELL*2, topY + DOUBLE_LINE_GAP / 2);
+    ctx.stroke();
+
+    // middle hor
+    ctx.beginPath();
+    ctx.moveTo(leftX - HALF_CELL*2, middleY);
+    ctx.lineTo(rightX + HALF_CELL*2, middleY);
+    ctx.stroke();
+
+    // bottom hor
+    ctx.beginPath();
+    ctx.moveTo(leftX - HALF_CELL*2, bottomY);
+    ctx.lineTo(rightX + HALF_CELL*2, bottomY);
+    ctx.stroke();
+}
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth * 0.5;
+    canvas.height = window.innerHeight * 0.8;
+}
+
+class Chip {
+
+    // const chip = {
+    //     x: 200,
+    //     y: 200,
+    //     radius: 50,
+    //     colour: 'teal'
+    // };
+
+    constructor(x, y, radius, colour, value) {
+        this.x = x;
+        this.y = y;
+        this.radius = radius;
+        this.colour = colour;
+        this.value = value;
+    }
+
+    draw(ctx) {
+        if (this.value != 0){
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = this.colour
+            ctx.fill()
+
+            // ctx.fillStyle = 'white';
+            // ctx.font = `bold ${this.radius}px Arial`;
+            // ctx.textAlign = 'center';
+            // ctx.textBaseline = 'middle';
+            // ctx.fillText(this.value, this.x, this.y);
+        }
+    }
+}
+
+function createChips(){
+    let chips = [];
+    let patterni = 0
+    for (let row = 0; row < ROWS; row++) {
+        if (row === 1) {
+            continue;
+        }
+        for (let col = 0; col < COLS; col++) {
+            const x = startX + col * (CHIP_RADIUS * 2 + GAP);
+            const y = startY + row * (CHIP_RADIUS * 2 + GAP);
+            chips.push(new Chip(x, y, CHIP_RADIUS, 'grey', currentPattern.slots[patterni]));
+            patterni++;
+        }
+    }
+    return chips
+}
+
+
+
+
+
+// game flow
+
+
 function calculatePayout(pattern) {
     payout = 0
     for (let i=0; i < 12; i++){
@@ -175,16 +288,6 @@ function getRandomPattern() {
     currentPattern = patterns[num];
     return;
 }
-
-
-
-
-const answerInput = document.getElementById('answerInput');
-const submitBtn = document.getElementById('submitBtn');
-const timer = document.getElementById('timer');
-
-const startBtn = document.getElementById('startBtn');
-const stopBtn = document.getElementById('stopBtn');
 
 function startGame() {
     startBtn.style.display = 'none';
@@ -207,6 +310,10 @@ function stopGame() {
 }
 
 
+
+
+
+// user data getting and processing
 
 function submitAnswer() {
     const userAnswer = parseInt(answerInput.value);
@@ -336,104 +443,9 @@ function setRecent() {
 
 
 
-function drawLines() {
 
 
-
-
-
-    const DOUBLE_LINE_GAP = 8;
-    const LINE_COLOUR = 'white';
-    const LINE_WIDTH = 6;
-    const HALF_CELL = (CHIP_RADIUS * 2 + GAP) / 2;
-
-    const leftX   = startX;
-    const rightX  = startX + (COLS - 1) * (CHIP_RADIUS * 2 + GAP);
-    const topY    = startY;
-    const middleY = startY + 2 * (CHIP_RADIUS * 2 + GAP);
-    const bottomY = startY + 4 * (CHIP_RADIUS * 2 + GAP);
-
-    ctx.strokeStyle = LINE_COLOUR;
-    ctx.lineWidth = LINE_WIDTH;
-
-
-
-    function drawNumbers() {
-        const centerX = (leftX + rightX) / 2;
-        const topZoneCenterY    = (topY + middleY) / 2;
-        const bottomZoneCenterY = (middleY + bottomY) / 2;
-
-        const numbers = [
-            ['16', '#ff2222', topZoneCenterY],
-            ['17', 'black',   bottomZoneCenterY],
-        ];
-
-        numbers.forEach(([label, colour, cy]) => {
-        ctx.save();
-        ctx.translate(centerX, cy);
-        ctx.rotate(Math.PI / 2);
-        ctx.font = `bold ${Math.round(CHIP_RADIUS * 2)}px Arial`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        // white outline first
-        ctx.strokeStyle = 'white';
-        ctx.lineWidth = 3;
-        ctx.lineJoin = 'round';
-        ctx.strokeText(label, 0, 0);
-
-        // colour fill on top
-        ctx.fillStyle = colour;
-        ctx.fillText(label, 0, 0);
-
-        ctx.restore();
-        });
-
-
-    }
-
-    drawNumbers()
-    // left ver
-    ctx.beginPath();
-    ctx.moveTo(leftX, topY - DOUBLE_LINE_GAP);
-    ctx.lineTo(leftX, bottomY + HALF_CELL + HALF_CELL);
-    ctx.stroke();
-
-    // right ver
-    ctx.beginPath();
-    ctx.moveTo(rightX, topY - DOUBLE_LINE_GAP);
-    ctx.lineTo(rightX, bottomY + HALF_CELL + HALF_CELL);
-    ctx.stroke();
-
-    // double line
-    ctx.beginPath();
-    ctx.moveTo(leftX - HALF_CELL*2, topY - DOUBLE_LINE_GAP / 2);
-    ctx.lineTo(rightX + HALF_CELL*2, topY - DOUBLE_LINE_GAP / 2);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(leftX - HALF_CELL*2, topY + DOUBLE_LINE_GAP / 2);
-    ctx.lineTo(rightX + HALF_CELL*2, topY + DOUBLE_LINE_GAP / 2);
-    ctx.stroke();
-
-    // middle hor
-    ctx.beginPath();
-    ctx.moveTo(leftX - HALF_CELL*2, middleY);
-    ctx.lineTo(rightX + HALF_CELL*2, middleY);
-    ctx.stroke();
-
-    // bottom hor
-    ctx.beginPath();
-    ctx.moveTo(leftX - HALF_CELL*2, bottomY);
-    ctx.lineTo(rightX + HALF_CELL*2, bottomY);
-    ctx.stroke();
-}
-function resizeCanvas() {
-    canvas.width = window.innerWidth * 0.5;
-    canvas.height = window.innerHeight * 0.8;
-}
-
-
+// timer functions & variables
 
 
 let startTime = null;
@@ -464,19 +476,7 @@ function stopTimer() {
 
 
 
-
-
-
-function render(){
-    startTimer()
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    getRandomPattern()
-    drawLines()
-    console.log(calculatePayout(currentPattern))
-    let chips = createChips()
-    chips.forEach(chip => chip.draw(ctx));
-}
-
+// event listeners
 
 window.addEventListener('resize', resizeCanvas);
 submitBtn.addEventListener('click', submitAnswer);
@@ -495,3 +495,14 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 's') startGame();
   if (e.key === 'Escape') stopGame();
 });
+
+
+function render(){
+    startTimer()
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    getRandomPattern()
+    drawLines()
+    console.log(calculatePayout(currentPattern))
+    let chips = createChips()
+    chips.forEach(chip => chip.draw(ctx));
+}
