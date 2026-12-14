@@ -383,7 +383,7 @@ function setSlowest() {
         const imageName = type.replace(/\s+/g, '');
         slowestPanel.innerHTML += `
             <div class="recentEntry">
-                <img src="./img/${imageName}.png" alt="${type}" />
+                <img src="../img/${imageName}.png" alt="${type}" />
                 <div class="recentInfo">
                     <p class="recentName">${type}</p>
                     <p class="recentTimes">Avg: ${data.averageTime}s</p>
@@ -427,7 +427,7 @@ function setRecent() {
         const imageName = entry.type.replace(/\s+/g, '');
         recentPanel.innerHTML += `
             <div class="recentEntry">
-                <img src="./img/${imageName}.png" alt="${entry.type}" />
+                <img src="../img/${imageName}.png" alt="${entry.type}" />
                 <div class="recentInfo">
                     <p class="recentName">${entry.type}</p>
                     <p class="recentTime">${entry.timeTaken}s</p>
