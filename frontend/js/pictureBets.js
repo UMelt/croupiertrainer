@@ -294,7 +294,7 @@ function startGame() {
     answerInput.style.display = 'block'
     stopBtn.style.display = 'inline-block';
     submitBtn.style.display = 'inline-block';
-    timer.style.display = 'block'
+    timer.style.display = 'block';
     render();
 }
 
