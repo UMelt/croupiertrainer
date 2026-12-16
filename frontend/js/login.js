@@ -13,6 +13,7 @@ async function login() {
 
     if (result.token) {
         sessionStorage.setItem('token', result.token);
+        sessionStorage.setItem('employee_id', username.value)
         window.location.href = 'home.html';
     } else {
         invalid.textContent = "Invalid Credentials.";

@@ -2,12 +2,11 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import db from './db/db.js';
+import { recordToken, checkToken, expireTokens } from './sessions.js';
 
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 
-const sessions = new Map();
-// stores tokens in memory, store them in a database later on.
 
 
 
@@ -17,6 +16,23 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'frontend'), { index: 'login.html' }));
+
+
+
+async function requireLogin(req, res, next) {
+    const token = req.headers.authorization;
+    const employeeId = await checkToken(token);
+
+    if (!employeeId) {
+        return res.status(401).json({ error: 'Not logged in' });
+    }
+
+    req.employeeId = employeeId;
+    next();
+}
+
+
+
 
 
 // get all user
@@ -45,10 +61,14 @@ app.post('/login', (req, res) => {
             return res.status(401).json({ error: 'Invalid employee number or password' });
         }
         const token = crypto.randomBytes(32).toString('hex');
-        sessions.set(token, employee_id);
+        recordToken(employee_id, token);
         res.json({ token });
     });
 });
+
+//simple session route just to check for a valid token upon login
+
+app.post('/session', requireLogin, (req, res) => res.json({ok: true}));
 
 
 
@@ -63,6 +83,8 @@ app.get('/', (req, res) => {
     res.redirect('../frontend/login.html');
 });
 
+expireTokens();
+setInterval(expireTokens, 30 * 60 * 1000);
 
 app.listen(3000, () => {
     console.log('Server running on http://localhost:3000');
