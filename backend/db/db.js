@@ -52,6 +52,17 @@ db.serialize(() => {
     `);
 
     db.run(`
+        CREATE TABLE IF NOT EXISTS picturebets_stats (
+            employee_id     TEXT NOT NULL REFERENCES users(employee_id),
+            difficulty      INTEGER NOT NULL DEFAULT 0,
+            pattern         TEXT NOT NULL,
+            total_time      REAL NOT NULL DEFAULT 0,
+            times_completed INTEGER NOT NULL DEFAULT 0,
+            UNIQUE (employee_id, pattern)
+        )
+    `);
+
+    db.run(`
         CREATE TABLE IF NOT EXISTS sessions.sessions (
             token       TEXT PRIMARY KEY,
             employee_id TEXT NOT NULL,

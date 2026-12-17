@@ -345,18 +345,23 @@ function submitAnswer() {
     }
 }
 
+function getAverage(data){
+    total = data.totalTime;
+    times = data.timesCompleted;
+    average = total / times;
+    return Math.round(average * 10) / 10;
+}
+
+
 function setNewAverageTime(elapsed) {
     const seconds = Math.round(elapsed / 100) / 10;
     const stats = JSON.parse(localStorage.getItem('stats')) || {};
 
     if (!stats[currentPattern.type]) {
-        stats[currentPattern.type] = {averageTime: seconds, timesCompleted: 1}
+        stats[currentPattern.type] = { totalTime: seconds, timesCompleted: 1 };
     } else {
-        currentAvgTime = stats[currentPattern.type].averageTime
-        currentTimComp = stats[currentPattern.type].timesCompleted
-        const newAverage = ((currentAvgTime * currentTimComp) + seconds) / (currentTimComp + 1);
-
-        stats[currentPattern.type] = {averageTime: Math.round(newAverage * 10) / 10, timesCompleted: currentTimComp+1}
+        stats[currentPattern.type].totalTime += seconds;
+        stats[currentPattern.type].timesCompleted += 1;
     }
     localStorage.setItem('stats', JSON.stringify(stats));
 }
@@ -367,7 +372,7 @@ function getSlowest() {
 
     const statsArray = Object.entries(stats);
     statsArray.sort(function(a, b) {
-        return b[1].averageTime - a[1].averageTime;
+        return getAverage(b[1])- getAverage(a[1]);
     });
 
     return statsArray.slice(0, 3);
@@ -379,14 +384,13 @@ function setSlowest() {
     slowestPanel.innerHTML = '';
 
     for (const [type, data] of slowest) {
-        if (![type, data]) continue;
         const imageName = type.replace(/\s+/g, '');
         slowestPanel.innerHTML += `
             <div class="recentEntry">
                 <img src="../img/${imageName}.png" alt="${type}" />
                 <div class="recentInfo">
                     <p class="recentName">${type}</p>
-                    <p class="recentTimes">Avg: ${data.averageTime}s</p>
+                    <p class="recentTimes">Avg: ${getAverage(data)}s</p>
                     <p class="recentAvg">Completed: ${data.timesCompleted}</p>
                 </div>
             </div>
@@ -403,7 +407,7 @@ function getRecent(elapsed) {
     // dont need a presence check for pdata coz its only ever being used after pdata has been used.
     let newData = {
         type: currentPattern.type,
-        averageTime: pData.averageTime,
+        totalTime: pData.totalTime,
         timesCompleted: pData.timesCompleted,
         timeTaken: (Math.round(elapsed / 100) / 10)
     }
@@ -431,7 +435,7 @@ function setRecent() {
                 <div class="recentInfo">
                     <p class="recentName">${entry.type}</p>
                     <p class="recentTime">${entry.timeTaken}s</p>
-                    <p class="recentAvg">Avg: ${entry.averageTime}s</p>
+                    <p class="recentAvg">Avg: ${getAverage(entry)}s</p>
                 </div>
             </div>
         `;
@@ -502,7 +506,6 @@ function render(){
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     getRandomPattern()
     drawLines()
-    console.log(calculatePayout(currentPattern))
     let chips = createChips()
     chips.forEach(chip => chip.draw(ctx));
 }

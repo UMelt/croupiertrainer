@@ -53,18 +53,64 @@ app.get('/users', (req, res) => {
 app.post('/login', (req, res) => {
     const {employee_id, password} = req.body;
 
-    db.get('SELECT password FROM users WHERE employee_id = ?', [employee_id], async (err, row) => {
-        if (err) {
-            return res.status(500).json({ error: err.message });
+    db.get('SELECT password FROM users WHERE employee_id = ?', 
+        [employee_id], 
+        async (err, row) => {
+            if (err) {
+                return res.status(500).json({ error: err.message });
+            }
+            if (!row || !(await bcrypt.compare(password, row.password))) {
+                return res.status(401).json({ error: 'Invalid employee number or password' });
+            }
+            const token = crypto.randomBytes(32).toString('hex');
+            recordToken(employee_id, token);
+            res.json({ token });
         }
-        if (!row || !(await bcrypt.compare(password, row.password))) {
-            return res.status(401).json({ error: 'Invalid employee number or password' });
-        }
-        const token = crypto.randomBytes(32).toString('hex');
-        recordToken(employee_id, token);
-        res.json({ token });
-    });
+    );
 });
+
+
+
+
+
+//get and set picture bet data routes
+
+app.post('/stats/picturebets/record', requireLogin, (req, res) => {
+        const entries = Object.entries(req.body.stats || {});
+
+        if (entries.length === 0) {
+            return res.json({ok: true});
+        }
+
+        try{
+            db.run(`BEGIN`);
+            for (const [pattern, data] of entries){
+                db.run(`
+                    INSERT INTO picturebets_stats (employee_id, pattern, total_time, times_completed) VALUES (?, ?, ?, ?)
+                    
+                    ON CONFLICT (employee_id, pattern) DO UPDATE SET total_time = total_time + excluded.total_time, times_completed = times_completed + excluded.times_completed`,
+                    [req.employeeId, pattern, data.totalTime, data.timesCompleted]);
+            }
+            db.run(`COMMIT`);
+            res.json({ok: true});
+        } catch (err) {
+            db.run('ROLLBACK').catch(() => {});
+            res.status(500).json({ error: err.message });
+        }
+});
+
+app.post('/stats/picturebets', requireLogin, (req, res) => {
+    const employeeId = req.employeeId;
+
+    db.all(`SELECT * FROM picturebets_stats WHERE employee_id = ?`, [employeeId], (err, rows) => {
+        if (err) {
+            return res.status(500).json({error: err.message});
+        }
+        return res.json(rows);
+    });
+})
+
+
 
 //simple session route just to check for a valid token upon login
 
